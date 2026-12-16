@@ -1,6 +1,6 @@
 baseURL = "https://dahamnavinda.com/"
 languageCode = "en-us"
-title = "Daham Navinda — Software, trails & curiosity"
+title = "Daham Navinda — Software Engineer"
 theme = "portfolio"
 
 [params]
@@ -8,7 +8,7 @@ theme = "portfolio"
   title = "Software Engineer · Cloud & Backend Systems"
   field = "Backend · Cloud · Kubernetes"
   bio = "The personal website of Daham Navinda, a software engineer in New Zealand. Technical projects, notes on what I’m learning, and a love of nature and hiking."
-  about = "I'm a software and cloud engineer focused on understanding how systems behave and making them reliable. I currently work at Amazon Web Services as a Cloud Support Engineer specializing in Kubernetes and container services. My background includes Java, Spring Boot, Python, AWS, EKS, ECS, infrastructure as code, observability, and production incident analysis."
+  about = "I’m Daham Navinda, a software engineer based in New Zealand. I build backend services in Java and Python and work with AWS and Kubernetes. I particularly enjoy tracing production issues back to their cause."
   email = "navindabc@gmail.com"
   github = "https://github.com/DahamDev"
   linkedin = "https://linkedin.com/in/dahamne"

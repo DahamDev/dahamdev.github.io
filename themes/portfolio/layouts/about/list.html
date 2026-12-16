@@ -1,78 +1,44 @@
 {{ define "main" }}
-<header class="page-header">
-    <div class="container">
-        <h1 class="animate-in">About Me</h1>
-        <p class="animate-in">A little about me, on and off the trail.</p>
-    </div>
-</header>
-
-<section class="section">
-    <div class="container">
-        <div class="about-bio animate-in">
+<div class="container section">
+    <div class="about">
+        <h1>About me</h1>
+        <div class="prose">
             <p>{{ .Site.Params.about }}</p>
             {{ .Content }}
-            <div class="about-links">
-                <a href="mailto:{{ .Site.Params.email }}" class="btn btn-primary"><i class="fas fa-envelope"></i> Email</a>
-                <a href="{{ .Site.Params.github }}" target="_blank" rel="noopener" class="btn btn-outline"><i class="fab fa-github"></i> GitHub</a>
-                <a href="{{ .Site.Params.linkedin }}" target="_blank" rel="noopener" class="btn btn-outline"><i class="fab fa-linkedin"></i> LinkedIn</a>
-                <a href="{{ "files/cv.pdf" | relURL }}" class="btn btn-outline" download><i class="fas fa-download"></i> CV</a>
+            <div class="links">
+                <a href="mailto:{{ .Site.Params.email }}">Email</a>
+                <a href="{{ .Site.Params.github }}">GitHub</a>
+                <a href="{{ .Site.Params.linkedin }}">LinkedIn</a>
+                <a href="{{ "files/cv.pdf" | relURL }}" download>Download CV</a>
             </div>
         </div>
     </div>
-</section>
-
-<section class="section">
-    <div class="container">
-        <h2 class="section-label animate-in">Skills</h2>
-        <div class="skills-grid">
-            {{ range .Site.Data.skills.categories }}
-            <div class="skill-card animate-in" data-color="{{ .color }}">
-                <div class="skill-card-header">
-                    <div class="skill-card-icon skill-icon-{{ .color }}"><i class="fas {{ .icon }}"></i></div>
-                    <h3>{{ .name }}</h3>
-                </div>
-                <div class="skill-items">
-                    {{ range .skills }}<span class="skill-tag">{{ . }}</span>{{ end }}
-                </div>
-            </div>
-            {{ end }}
+    <section class="section">
+        <h2>Skills</h2>
+        {{ range .Site.Data.skills.categories }}
+        <div class="row">
+            <h3>{{ .name }}</h3>
+            <p>{{ delimit .skills ", " }}</p>
         </div>
-    </div>
-</section>
-
-<section class="section">
-    <div class="container">
-        <div class="two-col">
-            <div class="col animate-in">
-                <h2 class="section-label">Certifications</h2>
-                <div class="card-list">
-                    {{ range .Site.Data.certifications.certifications }}
-                    <div class="info-card">
-                        <div class="info-card-dot"></div>
-                        <div>
-                            <h4>{{ .name }}</h4>
-                            <p>{{ .issuer }} · {{ .date }}</p>
-                        </div>
-                    </div>
-                    {{ end }}
-                </div>
-            </div>
-            <div class="col animate-in">
-                <h2 class="section-label">Education</h2>
-                <div class="card-list">
-                    {{ range .Site.Data.education }}
-                    <div class="info-card">
-                        <div class="info-card-dot"></div>
-                        <div>
-                            <h4>{{ .degree }}</h4>
-                            <p>{{ .institution }}</p>
-                            <span class="info-card-date">{{ .date }}</span>
-                        </div>
-                    </div>
-                    {{ end }}
-                </div>
-            </div>
+        {{ end }}
+    </section>
+    <section>
+        <h2>Certifications</h2>
+        {{ range .Site.Data.certifications.certifications }}
+        <div class="row">
+            <p>{{ .issuer }} · {{ .date }}</p>
+            <h3>{{ .name }}</h3>
         </div>
-    </div>
-</section>
+        {{ end }}
+    </section>
+    <section>
+        <h2>Education</h2>
+        {{ range .Site.Data.education }}
+        <div class="row">
+            <p>{{ .date }}</p>
+            <div><h3>{{ .degree }}</h3><p>{{ .institution }}</p></div>
+        </div>
+        {{ end }}
+    </section>
+</div>
 {{ end }}

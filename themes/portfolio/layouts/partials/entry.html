@@ -1,0 +1,15 @@
+{{ $home := .home }}
+{{ with .page }}
+<a class="entry" href="{{ .RelPermalink }}">
+    {{ if eq .Section "blog" }}
+        <span class="meta">{{ .Date.Format "2 Jan 2006" }}</span>
+    {{ else }}
+        <span class="meta">{{ .Date.Format "2006" }}</span>
+    {{ end }}
+    <div>
+        {{ if $home }}<h3>{{ .Title }}</h3>{{ else }}<h2>{{ .Title }}</h2>{{ end }}
+        {{ with .Params.technologies }}<p>{{ delimit (first 4 .) " · " }}</p>{{ end }}
+    </div>
+    {{ partial "arrow.html" }}
+</a>
+{{ end }}
