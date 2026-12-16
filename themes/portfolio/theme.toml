@@ -4,7 +4,7 @@ licenselink = ""
 description = "A modern dark-mode developer portfolio theme"
 homepage = ""
 tags = ["portfolio", "personal", "dark", "modern"]
-features = ["responsive", "dark-mode", "animations"]
+features = ["responsive", "dark-mode"]
 min_version = "0.80.0"
 
 [author]

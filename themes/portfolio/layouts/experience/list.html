@@ -1,42 +1,24 @@
 {{ define "main" }}
-<header class="page-header">
-    <div class="container">
-        <h1 class="animate-in">Experience</h1>
-        <p class="animate-in">Software engineering, AWS cloud, and Kubernetes delivery experience</p>
-    </div>
-</header>
-
-<section class="timeline-section">
-    <div class="container">
-        <h2 class="animate-in"><i class="fas fa-briefcase"></i> Work Experience</h2>
-        <div class="timeline">
-            {{ range .Site.Data.experience }}
-            <div class="timeline-item animate-in">
-                <div class="timeline-marker"></div>
-                <div class="timeline-content">
-                    <span class="timeline-date">{{ .date }}</span>
-                    <h3>{{ .title }}</h3>
-                    <div class="timeline-org">{{ .institution }}</div>
-                    <div class="timeline-description">{{ .description | markdownify }}</div>
-                </div>
-            </div>
-            {{ end }}
+<div class="container section">
+    <h1>Experience</h1>
+    {{ range .Site.Data.experience }}
+    <section class="row">
+        <div>
+            <h2>{{ .institution }}</h2>
+            <p class="meta">{{ .date }}</p>
         </div>
-
-        <h2 class="animate-in"><i class="fas fa-graduation-cap"></i> Education</h2>
-        <div class="timeline">
-            {{ range .Site.Data.education }}
-            <div class="timeline-item animate-in">
-                <div class="timeline-marker"></div>
-                <div class="timeline-content">
-                    <span class="timeline-date">{{ .date }}</span>
-                    <h3>{{ .degree }}</h3>
-                    <div class="timeline-org">{{ .institution }}</div>
-                    <p>{{ .description }}</p>
-                </div>
-            </div>
-            {{ end }}
+        <div class="prose">
+            <h3>{{ .title }}</h3>
+            {{ .description | markdownify }}
         </div>
+    </section>
+    {{ end }}
+    <h2>Education</h2>
+    {{ range .Site.Data.education }}
+    <div class="row">
+        <div><h3>{{ .institution }}</h3><p class="meta">{{ .date }}</p></div>
+        <div class="prose"><h3>{{ .degree }}</h3><p>{{ .description }}</p></div>
     </div>
-</section>
+    {{ end }}
+</div>
 {{ end }}
