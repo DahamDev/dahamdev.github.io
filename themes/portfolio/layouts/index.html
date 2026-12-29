@@ -1,45 +1,60 @@
 {{ define "main" }}
 <section class="hero" aria-labelledby="hero-title">
-    <img class="ridge" src="{{ "images/alpine-ridge.svg" | relURL }}" width="1600" height="800" alt="" fetchpriority="high">
-    <div class="container hero-layout">
-        <div class="intro">
-            <p>Hi, I’m {{ .Site.Params.name }}</p>
-            <h1 id="hero-title">Software<br>Engineer</h1>
-            <div class="profile">
-                <div class="location">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>
-                    </svg>
-                    New Zealand
-                </div>
-                <div class="social">
-                    <a href="{{ .Site.Params.github }}"><img src="{{ "icons/github.svg" | relURL }}" alt="GitHub"></a>
-                    <a href="{{ .Site.Params.linkedin }}"><img src="{{ "icons/linkedin.svg" | relURL }}" alt="LinkedIn"></a>
-                    <a href="{{ "files/cv.pdf" | relURL }}" download>Download CV
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
-                    </a>
-                </div>
-            </div>
+    <canvas class="orbits" aria-hidden="true"></canvas>
+    <div class="intro">
+        <p class="location">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>
+            </svg>
+            Based in New Zealand
+        </p>
+        <h1 id="hero-title">{{ .Site.Params.name }} <span>Software Engineer</span></h1>
+        <p class="summary">I build reliable backend services and cloud infrastructure with Java, Python, AWS, and Kubernetes.</p>
+        <div class="actions">
+            <a class="button primary" href="{{ "projects/" | relURL }}">View projects {{ partial "arrow.html" }}</a>
+            <a class="button" href="{{ "files/cv.pdf" | relURL }}" download>Download CV
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+                </svg>
+            </a>
         </div>
-        <ol class="specialties" aria-label="Specialties">
-            {{ range $index, $area := slice "Backend Engineering" "Cloud Architecture" "Container Orchestration" "Observability" }}
-            <li><span aria-hidden="true">#{{ printf "%02d" (add $index 1) }}</span>{{ $area }}</li>
-            {{ end }}
-        </ol>
     </div>
+    <button class="motion" type="button" aria-label="Pause animation" hidden>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path class="pause" d="M4 3h2.5v10H4zm5.5 0H12v10H9.5z"/>
+            <path class="play" d="M4 2.5 13 8l-9 5.5z"/>
+        </svg>
+    </button>
 </section>
-<div class="stack">
-    <div class="container">
-        <h2>Tech stack</h2>
-        {{ range slice "Java" "Python" "AWS" "Kubernetes" "Docker" "Terraform" }}
-        <span><img src="{{ printf "icons/%s.svg" (lower .) | relURL }}" alt="{{ if eq . "AWS" }}AWS{{ end }}">{{ if ne . "AWS" }}{{ . }}{{ end }}</span>
+{{ $orbits := resources.Get "js/orbits.js" | minify | fingerprint }}
+<script defer src="{{ $orbits.RelPermalink }}"></script>
+
+<section class="expertise container" aria-labelledby="expertise-title">
+    <h2 id="expertise-title">Expertise</h2>
+    <ul class="specialties">
+        {{ $areas := slice
+            (dict "title" "Backend Engineering" "icon" "layers" "tools" "Java · Python")
+            (dict "title" "Cloud Architecture" "icon" "globe" "tools" "AWS · Terraform")
+            (dict "title" "Container Orchestration" "icon" "cube" "tools" "Kubernetes · Docker")
+            (dict "title" "Observability" "icon" "wave" "tools" "CloudWatch · Prometheus")
+        }}
+        {{ range $areas }}
+        <li>
+            {{ partial "specialty.html" .icon }}
+            <div>
+                <h3>{{ .title }}</h3>
+                <p>{{ .tools }}</p>
+            </div>
+        </li>
         {{ end }}
-    </div>
-</div>
+    </ul>
+    <a class="text-link" href="{{ "experience/" | relURL }}">View experience {{ partial "arrow.html" }}</a>
+</section>
+
 <section class="container section about">
-    <div><p class="label">About me</p><h2>{{ .Site.Params.name }}</h2></div>
+    <h2>About me</h2>
     <div>
-        <p>I’m a software engineer specialising in backend development and cloud infrastructure. I design, build and operate scalable distributed systems, with a focus on keeping them reliable in production.</p>
+        <p>I design and run distributed systems, from microservices to the cloud infrastructure they depend on. I particularly enjoy tracing production issues back to their cause.</p>
         <a href="{{ "about/" | relURL }}" class="text-link">More about me {{ partial "arrow.html" }}</a>
     </div>
 </section>
@@ -48,7 +63,7 @@
     <section class="container section">
         <div class="section-heading">
             <h2>{{ if eq .Section "projects" }}Selected projects{{ else }}Latest articles{{ end }}</h2>
-            <a class="text-link" href="{{ .RelPermalink }}">View all {{ partial "arrow.html" }}</a>
+            <a class="text-link" href="{{ .RelPermalink }}" aria-label="View all {{ if eq .Section "projects" }}projects{{ else }}articles{{ end }}">View all {{ partial "arrow.html" }}</a>
         </div>
         {{ range first 3 .RegularPages }}{{ partial "entry.html" (dict "page" . "home" true) }}{{ end }}
     </section>
