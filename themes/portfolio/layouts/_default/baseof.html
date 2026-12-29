@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="dark">
-    <meta name="theme-color" content="#09090b">
+    <meta name="theme-color" content="#03050c">
     <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Params.name }}{{ end }}</title>
     <meta name="description" content="{{ .Description | default .Site.Params.bio }}">
     <link rel="preload" href="{{ "fonts/dm-sans.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
@@ -19,7 +19,7 @@
                 <svg viewBox="0 0 74 36" fill="currentColor" aria-hidden="true">
                     <path fill-rule="evenodd" d="M1 2h13a16 16 0 0 1 0 32H1zm7 6.5v19h6a9.5 9.5 0 1 0 0-19z"/>
                     <path d="M33 34V2h6.5L55 22V2h7v32h-6.5L40 14v20z"/>
-                    <circle cx="69.5" cy="30.5" r="3.7" fill="#fa4851"/>
+                    <circle cx="69.5" cy="30.5" r="3.7" fill="#80aeff"/>
                 </svg>
             </a>
             <button type="button" class="nav-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="site-navigation">
@@ -27,12 +27,18 @@
             </button>
             <div class="nav-right" id="site-navigation">
                 {{ range .Site.Menus.main }}
-                    {{ if ne .Name "Contact" }}
+                    {{ if and (ne .Name "Contact") (ne .Name "Home") }}
                     <a href="{{ .URL | relURL }}"{{ if eq $.RelPermalink (.URL | relURL) }} aria-current="page"{{ else if and $.Section (eq $.Section (trim .URL "/")) }} class="current-section"{{ end }}>{{ .Name }}</a>
                     {{ end }}
                 {{ end }}
             </div>
-            <a class="contact" href="mailto:{{ .Site.Params.email }}">Get in touch <span>{{ partial "arrow.html" }}</span></a>
+            <div class="nav-actions">
+                <div class="social">
+                    <a href="{{ .Site.Params.github }}"><img src="{{ "icons/github.svg" | relURL }}" alt="GitHub" width="21" height="21"></a>
+                    <a href="{{ .Site.Params.linkedin }}"><img src="{{ "icons/linkedin.svg" | relURL }}" alt="LinkedIn" width="19" height="19"></a>
+                </div>
+                <a class="contact button" href="mailto:{{ .Site.Params.email }}">Get in touch {{ partial "arrow.html" }}</a>
+            </div>
         </nav>
     </header>
     <main id="main">{{ block "main" . }}{{ end }}</main>
